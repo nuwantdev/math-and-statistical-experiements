@@ -1,1 +1,2 @@
-# math-and-statistical-experiements
+# Math and Statistical Experiments
+- How to address outliers
