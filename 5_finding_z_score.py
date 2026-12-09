@@ -27,7 +27,13 @@ print()
 print(df)
 print()
 mean = df["Height"].mean()
-std = df["Height"].std()
+std = df[
+    "Height"
+].std(
+    ddof=0
+)  # by default ddof=1, Pandas std() uses ddof=1 by default, meaning it calculates the sample standard deviation.
+# population std -> ddof=0 (you are using entire dataset as your sample)
+# sample std -> ddof = 1 (you are using a sample dataset of your population)
 
 print("Mean: ", mean)
 print("Std: ", std)
@@ -39,14 +45,14 @@ print(df)
 print()
 
 # Removing outliers
-# A commonly used threshold for detecting outliers using Z-scores is ±3. However, 
+# A commonly used threshold for detecting outliers using Z-scores is ±3. However,
 # the best threshold depends on your dataset and its distribution.
 
-outlier_condition = (df['z_score'] < -3) | (df['z_score'] > 3)
+outlier_condition = abs(df["z_score"] > 3)
 outliers = df[outlier_condition]
 print(outliers)
-if outliers.size == 0:
-    print('NO OUTLIERS FOUND')
+if outliers.empty:
+    print("NO OUTLIERS FOUND")
 
 
 print()
