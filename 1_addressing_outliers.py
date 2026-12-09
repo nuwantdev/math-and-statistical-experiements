@@ -43,3 +43,25 @@ print('_25th_percentile_higher:',_25th_percentile_higher)
 # Removing all data points beyond 99th percentile
 salary_df_cleaned = salary_df.iloc[salary_df['salary'] < _99th_percentile]
 print(salary_df_cleaned)
+
+
+# Check outliers using IQR
+Q1=_25th_percentile
+Q3=_75th_percentile
+IQR = Q3 - Q1
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+print()
+print('IQR: ',IQR)
+print('Lower bound: ',lower_bound)
+print('Upper bound: ',upper_bound)
+
+outliers_condition = (salary_df['salary'] < lower_bound) | (salary_df['salary'] > upper_bound)
+outliers = salary_df.iloc[outliers_condition]
+non_outliers = salary_df.iloc[~outliers_condition]
+print('outliers')
+print(outliers)
+print('non_outliers')
+print(non_outliers)
+

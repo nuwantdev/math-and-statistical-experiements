@@ -1,2 +1,4 @@
 # Math and Statistical Experiments
-- How to address outliers
+### Mean, Median. Mode, Percentiles. 
+- Median will help to assign values to NaNs where outliers are there.
+- Percentiles helps to remove outliers
